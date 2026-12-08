@@ -41,11 +41,11 @@ const dict = {
       },
       {
         title: "Descoberta de Vagas",
-        desc: "Coleta vagas remotas que aceitam quem mora no Brasil em várias fontes (Himalayas, Remotive, Remote OK, Rebase, Y Combinator e os ATS Greenhouse, Lever e Ashby), deduplica, aplica filtros determinísticos (área, remoto de verdade, LATAM, barreira de experiência, agências) e só então pede ao Claude uma nota de aderência em saída estruturada. Cada pessoa avalia e ajusta o próprio filtro sobre um acervo compartilhado.",
+        desc: "Coleta vagas remotas que aceitam quem mora no Brasil em várias fontes (Himalayas, Remotive, Remote OK, Rebase, 4 Day Week, Y Combinator e os ATS Greenhouse, Lever e Ashby), deduplica e aplica regras em código puro (área, elegibilidade LATAM, experiência), que não custam nada. Só o que passa chega ao Claude, oito vagas por chamada, para uma nota de 0 a 100 com o motivo em duas linhas. Um veredito LATAM do modelo precisa citar o anúncio: citação que não está no texto manda a vaga para revisão em vez da lista. A coleta é compartilhada, mas notas, configurações e execuções são de cada pessoa.",
       },
       {
         title: "cv-maker",
-        desc: "Gera currículo e carta de apresentação escritos para uma vaga específica, selecionando conteúdo de um perfil-mestre — nada inventado, para que toda afirmação sobreviva à entrevista. Ambos respeitam regras de ATS e o limite de uma página, com preview A4 lado a lado mostrando a ocupação real da página medida pelo navegador e um relatório de cobertura do que entrou, do que faltou e do que foi cortado. Baixa em PDF e DOCX, e escreve também mensagens de LinkedIn, e-mail de candidatura e respostas a perguntas do formulário.",
+        desc: "Gera currículo e carta de apresentação escritos para uma vaga específica, selecionando conteúdo de um perfil único (o currículo mais um \"about you\" com o que o currículo não diz, que vale onde os dois discordam) — nada inventado, para que toda afirmação sobreviva à entrevista. Ambos respeitam regras de ATS e o limite de uma página, com preview A4 lado a lado mostrando a ocupação real da página medida pelo navegador e um relatório de cobertura do que entrou, do que faltou e do que foi cortado. Baixa em PDF e DOCX, e escreve também mensagens de LinkedIn, e-mail de candidatura e respostas a perguntas do formulário.",
       },
       {
         title: "Infraestrutura 100% Código",
@@ -108,11 +108,11 @@ const dict = {
       },
       {
         title: "Job Discovery",
-        desc: "Collects remote jobs open to people living in Brazil from several sources (Himalayas, Remotive, Remote OK, Rebase, Y Combinator and the Greenhouse, Lever and Ashby ATSs), deduplicates them, applies deterministic filters (field, truly remote, LATAM, experience barrier, agencies) and only then asks Claude for a fit score as structured output. Each person reviews and tunes their own filter over a shared pool.",
+        desc: "Collects remote jobs open to people living in Brazil from several sources (Himalayas, Remotive, Remote OK, Rebase, 4 Day Week, Y Combinator and the Greenhouse, Lever and Ashby ATSs), deduplicates them and applies plain-code rules (field, LATAM eligibility, experience) that cost nothing. Only what passes reaches Claude, eight jobs per call, for a 0 to 100 score with a two-line reason. A LATAM verdict from the model must quote the posting: a quote that is not in the text sends the job to review instead of the list. The collection is shared, but scores, settings and runs belong to each person.",
       },
       {
         title: "cv-maker",
-        desc: "Generates a resume and cover letter written for one specific posting, selecting content from a master profile — nothing invented, so every claim survives the interview. Both are checked against ATS rules and a one-page limit, with a side-by-side A4 preview showing the real page occupancy as measured by the browser, and a coverage report of what made it in, what was missing and what was cut. Downloads as PDF and DOCX, and also writes LinkedIn messages, an application e-mail and answers to form questions.",
+        desc: "Generates a resume and cover letter written for one specific posting, selecting content from a single profile (the resume plus an \"about you\" with what the resume doesn't say, which wins where they disagree) — nothing invented, so every claim survives the interview. Both are checked against ATS rules and a one-page limit, with a side-by-side A4 preview showing the real page occupancy as measured by the browser, and a coverage report of what made it in, what was missing and what was cut. Downloads as PDF and DOCX, and also writes LinkedIn messages, an application e-mail and answers to form questions.",
       },
       {
         title: "Infrastructure as 100% Code",
@@ -143,9 +143,10 @@ const dict = {
 };
 
 const images = [
-  { src: "/img20.png", alt: "Jobscope - dashboard com perfil e skills mais pedidas pelo mercado" },
-  { src: "/img21.png", alt: "Jobscope - candidaturas com skills extraídas de cada vaga" },
-  { src: "/img22.png", alt: "Jobscope - cv-maker com perfil-mestre" },
+  { src: "/jobscope-2.png", alt: "Jobscope - Descoberta com vagas pontuadas contra o perfil" },
+  { src: "/jobscope-1.png", alt: "Jobscope - dashboard com currículo, about you e skills mais pedidas" },
+  { src: "/jobscope-3.png", alt: "Jobscope - candidaturas com skills extraídas de cada vaga" },
+  { src: "/jobscope-4.png", alt: "Jobscope - cv-maker com currículo e carta por vaga" },
 ];
 
 function Carousel() {
@@ -249,7 +250,7 @@ function Carousel() {
   );
 }
 
-const LIVE_URL = "https://d1kvuqf3mt7qda.cloudfront.net";
+const LIVE_URL = "https://www.jobscope.space";
 const TEST_CREDENTIAL = "user1";
 
 export default function Jobscope() {
@@ -367,7 +368,7 @@ export default function Jobscope() {
             {t.github}
           </a>
           <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
-            {["AWS CDK", "TypeScript", "Node.js", "AWS Lambda", "API Gateway", "DynamoDB", "Amazon S3", "CloudFront", "Amazon SQS", "GitHub Actions", "OIDC", "Amazon SES", "React", "Vite", "Claude Haiku"].map((tag) => (
+            {["AWS CDK", "TypeScript", "Node.js", "AWS Lambda", "API Gateway", "DynamoDB", "Amazon S3", "CloudFront", "Amazon SQS", "GitHub Actions", "OIDC", "React", "Vite", "Claude Haiku"].map((tag) => (
               <span key={tag} className="tag">{tag}</span>
             ))}
           </div>
