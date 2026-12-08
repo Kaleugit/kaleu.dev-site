@@ -10,6 +10,14 @@ const dict = {
     view: "Ver projeto →",
     projects: [
       {
+        title: "OSmose",
+        description:
+          "Plataforma SaaS multi-tenant em que o órgão contratante e a agência contratada gerenciam juntos as demandas de um contrato, da Comunicação de Serviço à assinatura e ao faturamento. Isolamento por Row-Level Security no Postgres, trilha de auditoria imutável e um servidor MCP para cada pessoa usar a própria IA. Atende a Câmara Municipal de São Paulo e a agência Muganga.",
+        tags: ["Next.js 16", "PostgreSQL", "Row-Level Security", "Better Auth", "MCP", "Terraform"],
+        slug: "osmose",
+        year: "2026",
+      },
+      {
         title: "fastin",
         description:
           "App Android de controle de jejum intermitente. Offline por construção — o manifesto não declara permissão de internet, então funciona em modo avião de verdade: sem backend, sem login, sem Play Services e sem dado de saúde saindo do aparelho.",
@@ -20,8 +28,8 @@ const dict = {
       {
         title: "Jobscope",
         description:
-          "Rastreador de candidaturas que transforma um link de vaga em dados acionáveis: um pipeline serverless na AWS extrai as skills exigidas, cruza com o seu currículo e mostra o gap — e o cv-maker gera currículo e carta sob medida para cada vaga.",
-        tags: ["AWS Serverless", "AWS CDK", "TypeScript", "Node.js", "React", "Google Gemini"],
+          "Rastreador de candidaturas que transforma um link de vaga em dados acionáveis: um pipeline serverless na AWS extrai as skills exigidas, cruza com o seu currículo e mostra o gap. A Descoberta coleta vagas remotas abertas a quem mora no Brasil e pontua cada uma contra o seu perfil, e o cv-maker gera currículo, carta e mensagens sob medida para cada vaga.",
+        tags: ["AWS Serverless", "AWS CDK", "TypeScript", "Node.js", "React", "Claude Haiku"],
         slug: "jobscope",
         year: "2026",
       },
@@ -73,6 +81,14 @@ const dict = {
     view: "View project →",
     projects: [
       {
+        title: "OSmose",
+        description:
+          "Multi-tenant SaaS platform where the contracting public body and the contracted agency manage a contract's requests together, from the Service Order to signature and billing. Isolation through Postgres Row-Level Security, an immutable audit trail and an MCP server so each person uses their own AI. Serves the São Paulo City Council and the Muganga agency.",
+        tags: ["Next.js 16", "PostgreSQL", "Row-Level Security", "Better Auth", "MCP", "Terraform"],
+        slug: "osmose",
+        year: "2026",
+      },
+      {
         title: "fastin",
         description:
           "Android intermittent fasting tracker. Offline by construction — the manifest doesn't declare the internet permission, so it genuinely works in airplane mode: no backend, no login, no Play Services and no health data leaving the device.",
@@ -83,8 +99,8 @@ const dict = {
       {
         title: "Jobscope",
         description:
-          "Job application tracker that turns a posting link into actionable data: a serverless AWS pipeline extracts the required skills, matches them against your resume and shows the gap — and the cv-maker generates a resume and cover letter tailored to each posting.",
-        tags: ["AWS Serverless", "AWS CDK", "TypeScript", "Node.js", "React", "Google Gemini"],
+          "Job application tracker that turns a posting link into actionable data: a serverless AWS pipeline extracts the required skills, matches them against your resume and shows the gap. Discovery collects remote jobs open to people living in Brazil and scores each one against your profile, and the cv-maker writes a resume, cover letter and messages tailored to each posting.",
+        tags: ["AWS Serverless", "AWS CDK", "TypeScript", "Node.js", "React", "Claude Haiku"],
         slug: "jobscope",
         year: "2026",
       },

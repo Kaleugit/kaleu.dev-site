@@ -9,7 +9,7 @@ const dict = {
   pt: {
     back: "← Projetos",
     title: "Jobscope",
-    intro: "Rastreador de candidaturas que transforma um link de vaga em dados acionáveis: um pipeline assíncrono na AWS lê a página, extrai as skills exigidas e cruza com o seu currículo para mostrar o gap entre o que o mercado pede e o que você tem.",
+    intro: "Rastreador de candidaturas que transforma um link de vaga em dados acionáveis: um pipeline assíncrono na AWS lê a página, extrai as skills exigidas e cruza com o seu currículo para mostrar o gap entre o que o mercado pede e o que você tem. A Descoberta traz as vagas até você, e o cv-maker escreve a candidatura.",
     cta: "Ver ao vivo →",
     github: "GitHub →",
     testLogin: "login de teste: user1 / user1",
@@ -23,13 +23,13 @@ const dict = {
     modalCancel: "Voltar",
     contextTitle: "O Contexto e o Desafio",
     contextP1: "A busca por emprego é cega: você aplica para dezenas de vagas sem saber quais skills se repetem no mercado que está mirando, e adaptar o currículo para cada vaga à mão é caro demais para ser viável. O Jobscope resolve isso invertendo o fluxo — você cola a URL da vaga e um pipeline assíncrono lê a página, identifica empresa e cargo e extrai as skills exigidas. Ao enviar seu currículo, o dashboard cruza o que o mercado pede com o que você tem.",
-    contextP2: "O desafio técnico foi rodar tudo isso 100% serverless, com a infraestrutura inteira versionada como código e custo mensal zero, dentro do free tier da AWS.",
+    contextP2: "O desafio técnico foi rodar tudo isso 100% serverless, com a infraestrutura inteira versionada como código e custo ocioso zero: sem servidor ligado, o que se paga é só a chamada de IA, medida em dólar a cada uso.",
     techTitle: "Destaques Técnicos e Engenharia",
     techP1: "O diferencial do projeto não está no CRUD, mas na engenharia ao redor: extração via LLM sem scraper, processamento fora do caminho da requisição e uma infraestrutura inteira definida em código, com deploy automático sem chaves de acesso.",
     highlights: [
       {
         title: "Intake por URL",
-        desc: "Você cola o link e o modelo (Google Gemini com url_context) busca e lê a própria página da vaga — não há scraper para manter nem formulário para preencher. O currículo em PDF é lido nativamente pelo mesmo pipeline e vira um perfil estruturado: nome, cargo, localização e skills.",
+        desc: "Você cola o link e o modelo (Claude Haiku com web fetch) busca e lê a própria página da vaga — não há scraper para manter nem formulário para preencher. O currículo em PDF é lido nativamente pelo mesmo pipeline e vira um perfil estruturado: nome, cargo, localização e skills.",
       },
       {
         title: "Pipeline Assíncrono",
@@ -40,12 +40,20 @@ const dict = {
         desc: "As skills pedidas pelas vagas são cruzadas com o seu perfil: o que você tem, o que falta ranqueado pela frequência com que o mercado pede, um score de aderência por vaga e as skills que você domina e ninguém pede.",
       },
       {
+        title: "Descoberta de Vagas",
+        desc: "Coleta vagas remotas que aceitam quem mora no Brasil em várias fontes (Himalayas, Remotive, Remote OK, Rebase, Y Combinator e os ATS Greenhouse, Lever e Ashby), deduplica, aplica filtros determinísticos (área, remoto de verdade, LATAM, barreira de experiência, agências) e só então pede ao Claude uma nota de aderência em saída estruturada. Cada pessoa avalia e ajusta o próprio filtro sobre um acervo compartilhado.",
+      },
+      {
         title: "cv-maker",
-        desc: "Gera currículo e carta de apresentação escritos para uma vaga específica, selecionando conteúdo de um perfil-mestre — nada inventado, para que toda afirmação sobreviva à entrevista. Ambos respeitam regras de ATS e o limite de uma página, com preview A4 lado a lado mostrando a ocupação real da página medida pelo navegador e um relatório de cobertura do que entrou, do que faltou e do que foi cortado.",
+        desc: "Gera currículo e carta de apresentação escritos para uma vaga específica, selecionando conteúdo de um perfil-mestre — nada inventado, para que toda afirmação sobreviva à entrevista. Ambos respeitam regras de ATS e o limite de uma página, com preview A4 lado a lado mostrando a ocupação real da página medida pelo navegador e um relatório de cobertura do que entrou, do que faltou e do que foi cortado. Baixa em PDF e DOCX, e escreve também mensagens de LinkedIn, e-mail de candidatura e respostas a perguntas do formulário.",
       },
       {
         title: "Infraestrutura 100% Código",
-        desc: "Toda a stack é AWS CDK em TypeScript: CloudFront + S3 privado (OAC), API Gateway HTTP API, Lambda em Node 22 e DynamoDB single-table on-demand. Um comando sobe tudo. Custo mensal: zero, dentro do free tier da AWS e do Gemini.",
+        desc: "Toda a stack é AWS CDK em TypeScript: CloudFront + S3 privado (OAC), API Gateway HTTP API, Lambda em Node 22 e DynamoDB single-table on-demand. Um comando sobe tudo. A AWS fica no free tier; o único custo variável é o do LLM.",
+      },
+      {
+        title: "Contas com Teto de Gasto",
+        desc: "Cada chamada ao modelo registra tokens e custo em dólar. O dono não tem limite, o testador tem um teto de US$ 3 em gasto real, e a demo pública é só leitura: o servidor recusa qualquer rota que não seja GET e mostra dados de exemplo. Todo botão que gasta token pede confirmação antes.",
       },
       {
         title: "CI/CD sem Chaves de Acesso",
@@ -53,22 +61,22 @@ const dict = {
       },
     ],
     roadmapTitle: "Próximos Passos",
-    roadmapP1: "O aplicativo hoje é single-user. As próximas etapas abrem a plataforma para mais gente sem mudar a arquitetura.",
+    roadmapP1: "O app já é multiusuário e já trocou de provedor de LLM sem mexer no resto da stack. As próximas etapas atacam a qualidade das vagas e a escrita do currículo.",
     roadmap: [
       {
-        title: "Autenticação e Multiusuário",
-        desc: "Integração com Amazon Cognito para login e suporte a múltiplos usuários, cada um com seu perfil e suas candidaturas.",
+        title: "Vagas sem Intermediário",
+        desc: "Priorizar vagas com link direto para o ATS da empresa e barrar revendedores de vaga e cadeias de agregadores, que hoje são a maior parte do ruído da Descoberta.",
       },
       {
-        title: "LLM Intercambiável",
-        desc: "O módulo de extração é agnóstico de provedor: trocar o Google Gemini por Amazon Bedrock não exige mudanças no resto da stack.",
+        title: "Worker de Currículo",
+        desc: "Um worker no computador do dono, em modelo pull e sem porta aberta, que roda o Claude Code da própria assinatura para escrever cada currículo a partir do perfil-mestre, sem permissão de editar o perfil.",
       },
     ],
   },
   en: {
     back: "← Projects",
     title: "Jobscope",
-    intro: "Job application tracker that turns a posting link into actionable data: an async AWS pipeline reads the page, extracts the required skills and matches them against your resume to show the gap between what the market asks for and what you have.",
+    intro: "Job application tracker that turns a posting link into actionable data: an async AWS pipeline reads the page, extracts the required skills and matches them against your resume to show the gap between what the market asks for and what you have. Discovery brings the jobs to you, and the cv-maker writes the application.",
     cta: "View live →",
     github: "GitHub →",
     testLogin: "test login: user1 / user1",
@@ -82,13 +90,13 @@ const dict = {
     modalCancel: "Back",
     contextTitle: "Context and Challenge",
     contextP1: "Job hunting is blind: you apply to dozens of postings without knowing which skills keep repeating in the market you're aiming at, and tailoring your resume for each posting by hand is too expensive to be viable. Jobscope solves this by inverting the flow — you paste the posting URL and an async pipeline reads the page, identifies company and role, and extracts the required skills. Once you upload your resume, the dashboard matches what the market asks for against what you have.",
-    contextP2: "The technical challenge was running all of it 100% serverless, with the entire infrastructure versioned as code and a monthly cost of zero, inside the AWS free tier.",
+    contextP2: "The technical challenge was running all of it 100% serverless, with the entire infrastructure versioned as code and zero idle cost: with no server running, the only thing paid for is the AI call, measured in dollars on every use.",
     techTitle: "Technical Highlights and Engineering",
     techP1: "The project's differentiator is not the CRUD, but the engineering around it: LLM-based extraction with no scraper, processing off the request path, and an entire infrastructure defined in code with automatic deploys and no stored access keys.",
     highlights: [
       {
         title: "URL-only Intake",
-        desc: "You paste the link and the model (Google Gemini with url_context) fetches and reads the posting page itself — no scraper to maintain, no form to fill in. The PDF resume is read natively by the same pipeline and becomes a structured profile: name, title, location and skills.",
+        desc: "You paste the link and the model (Claude Haiku with web fetch) fetches and reads the posting page itself — no scraper to maintain, no form to fill in. The PDF resume is read natively by the same pipeline and becomes a structured profile: name, title, location and skills.",
       },
       {
         title: "Async Pipeline",
@@ -99,12 +107,20 @@ const dict = {
         desc: "Requested skills are matched against your profile: what you have, what you're missing ranked by how often the market asks for it, a match score per application, and the skills you master that nobody asks for.",
       },
       {
+        title: "Job Discovery",
+        desc: "Collects remote jobs open to people living in Brazil from several sources (Himalayas, Remotive, Remote OK, Rebase, Y Combinator and the Greenhouse, Lever and Ashby ATSs), deduplicates them, applies deterministic filters (field, truly remote, LATAM, experience barrier, agencies) and only then asks Claude for a fit score as structured output. Each person reviews and tunes their own filter over a shared pool.",
+      },
+      {
         title: "cv-maker",
-        desc: "Generates a resume and cover letter written for one specific posting, selecting content from a master profile — nothing invented, so every claim survives the interview. Both are checked against ATS rules and a one-page limit, with a side-by-side A4 preview showing the real page occupancy as measured by the browser, and a coverage report of what made it in, what was missing and what was cut.",
+        desc: "Generates a resume and cover letter written for one specific posting, selecting content from a master profile — nothing invented, so every claim survives the interview. Both are checked against ATS rules and a one-page limit, with a side-by-side A4 preview showing the real page occupancy as measured by the browser, and a coverage report of what made it in, what was missing and what was cut. Downloads as PDF and DOCX, and also writes LinkedIn messages, an application e-mail and answers to form questions.",
       },
       {
         title: "Infrastructure as 100% Code",
-        desc: "The whole stack is AWS CDK in TypeScript: CloudFront + private S3 (OAC), API Gateway HTTP API, Lambda on Node 22 and single-table on-demand DynamoDB. One command deploys everything. Monthly cost: zero, inside the AWS and Gemini free tiers.",
+        desc: "The whole stack is AWS CDK in TypeScript: CloudFront + private S3 (OAC), API Gateway HTTP API, Lambda on Node 22 and single-table on-demand DynamoDB. One command deploys everything. AWS stays inside the free tier; the only variable cost is the LLM.",
+      },
+      {
+        title: "Accounts with a Spending Cap",
+        desc: "Every model call logs tokens and cost in dollars. The owner has no limit, a tester has a US$ 3 cap on real spend, and the public demo is read-only: the server refuses any route that isn't a GET and shows sample data. Every button that spends tokens asks for confirmation first.",
       },
       {
         title: "CI/CD with No Access Keys",
@@ -112,15 +128,15 @@ const dict = {
       },
     ],
     roadmapTitle: "Next Steps",
-    roadmapP1: "The app is currently single-user. The next steps open the platform up without changing the architecture.",
+    roadmapP1: "The app is already multi-user and has already switched LLM providers without touching the rest of the stack. The next steps tackle job quality and resume writing.",
     roadmap: [
       {
-        title: "Auth and Multi-user",
-        desc: "Amazon Cognito integration for login and multi-user support, each with their own profile and applications.",
+        title: "Jobs without Middlemen",
+        desc: "Prioritize postings that link straight to the company's ATS and block job resellers and aggregator chains, which are most of the noise in Discovery today.",
       },
       {
-        title: "Swappable LLM",
-        desc: "The extraction module is provider-agnostic: swapping Google Gemini for Amazon Bedrock requires no changes to the rest of the stack.",
+        title: "Resume Worker",
+        desc: "A worker on the owner's computer, pull-based with no open port, that runs Claude Code on the owner's own subscription to write each resume from the master profile, with no permission to edit the profile.",
       },
     ],
   },
@@ -351,7 +367,7 @@ export default function Jobscope() {
             {t.github}
           </a>
           <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
-            {["AWS CDK", "TypeScript", "Node.js", "AWS Lambda", "API Gateway", "DynamoDB", "Amazon S3", "CloudFront", "Amazon SQS", "GitHub Actions", "OIDC", "React", "Vite", "Google Gemini"].map((tag) => (
+            {["AWS CDK", "TypeScript", "Node.js", "AWS Lambda", "API Gateway", "DynamoDB", "Amazon S3", "CloudFront", "Amazon SQS", "GitHub Actions", "OIDC", "Amazon SES", "React", "Vite", "Claude Haiku"].map((tag) => (
               <span key={tag} className="tag">{tag}</span>
             ))}
           </div>
